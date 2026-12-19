@@ -9,12 +9,12 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from PIL import Image
 
-# ===================== CONFIGURA AQUÍ =====================
+# Lo que hay que cambiar según la compu y el lugar
 PUERTO = "COM3"          # Arduino (USB-SERIAL CH340)
 BAUDIOS = 115200
 IMAGEN_MAPA = "mapa.png"
 ZONA_HORARIA = -6        # Hidalgo: UTC-6 todo el año
-VEL_MIN_RUMBO = 5.0      # km/h, tu nota: abajo de esto el rumbo no sirve
+VEL_MIN_RUMBO = 5.0      # km/h; más lento que esto el rumbo del GPS brinca y no sirve
 
 # Calibración: dos puntos visibles en la imagen, lo más separados posible.
 # "px": pixel en la imagen (da clic en el mapa y se imprime en la consola)
@@ -114,7 +114,7 @@ def texto_o_guion(valor, formato):
     return format(valor, formato) if valor is not None else "--"
 
 
-# ------------------------- Ventana -------------------------
+# Ventana
 # Image.open detecta el formato real (PNG, JPG...) aunque la extensión no coincida
 mapa = np.asarray(Image.open(Path(__file__).parent / IMAGEN_MAPA).convert("RGB"))
 alto, ancho = mapa.shape[:2]
@@ -154,7 +154,7 @@ texto = ax_txt.text(0, 1, "", va="top", family="monospace", fontsize=11)
 def actualizar(frame):
     global ultima_linea
 
-    # Leer las líneas disponibles (igual que en tu práctica)
+    # lee todas las líneas que ya llegaron, como en la práctica
     while gps.in_waiting:
         linea = gps.readline().decode("ascii", errors="ignore").strip()
         if linea.startswith("$"):
