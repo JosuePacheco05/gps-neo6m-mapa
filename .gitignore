@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Compilación de Arduino
+build/
+.pio/
+
+# Configuración del editor
+.vscode/
+.idea/
+
+# Archivos que crea Windows o la computadora
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
